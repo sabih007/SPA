@@ -1,0 +1,1 @@
+UPDATE public.site_content SET value = value || jsonb_build_object('email','Sales@selfpublicationagency.com','phone','774 518 6553','whatsapp','+17745186553','address','229 Main St, Marlborough MA, 01752') WHERE key = 'brand';
