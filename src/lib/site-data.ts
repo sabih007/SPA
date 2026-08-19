@@ -14,9 +14,40 @@ export type VideoReview = {
   quote?: string;
   videoUrl: string;
   thumbnail?: string;
+  /** Portrait for phone-recorded clips, landscape for 16:9. Defaults to landscape. */
+  orientation?: "portrait" | "landscape";
 };
 
-export const VIDEO_REVIEWS: VideoReview[] = [];
+export const VIDEO_REVIEWS: VideoReview[] = [
+  {
+    name: "Verified Author",
+    book: "Published with Self Publication Agency",
+    quote: "",
+    videoUrl: "/testimonials/author-testimonial-1.mp4",
+    orientation: "portrait",
+  },
+  {
+    name: "Verified Author",
+    book: "Published with Self Publication Agency",
+    quote: "",
+    videoUrl: "/testimonials/author-testimonial-2.mp4",
+    orientation: "portrait",
+  },
+  {
+    name: "Verified Author",
+    book: "Published with Self Publication Agency",
+    quote: "",
+    videoUrl: "/testimonials/author-testimonial-3.mp4",
+    orientation: "portrait",
+  },
+  {
+    name: "Verified Author",
+    book: "Published with Self Publication Agency",
+    quote: "",
+    videoUrl: "/testimonials/author-testimonial-4.mp4",
+    orientation: "portrait",
+  },
+];
 
 export type NavItem = { label: string; to: string };
 

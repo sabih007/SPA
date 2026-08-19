@@ -32,3 +32,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw WhatsApp exports (originals kept locally, copies live in public/testimonials)
+WhatsApp Unknown */

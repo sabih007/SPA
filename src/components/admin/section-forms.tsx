@@ -25,7 +25,7 @@ export function VideoReviewsForm({ value, onChange }: { value: VideoReview[]; on
       onChange={onChange}
       label="Video testimonials"
       addLabel="Add video review"
-      add={(): VideoReview => ({ name: "Author name", book: "Book title", quote: "", videoUrl: "", thumbnail: "" })}
+      add={(): VideoReview => ({ name: "Author name", book: "Book title", quote: "", videoUrl: "", thumbnail: "", orientation: "landscape" })}
       render={(item, update) => (
         <div className="grid gap-4 md:grid-cols-[220px_1fr]">
           <ImageUpload label="Custom thumbnail" value={item.thumbnail} onChange={(url) => update({ thumbnail: url })} hint="Optional — YouTube videos use their own thumbnail." />
@@ -37,6 +37,18 @@ export function VideoReviewsForm({ value, onChange }: { value: VideoReview[]; on
             <Field label="Video link" hint="YouTube, Vimeo, or a direct .mp4 URL.">
               <TextInput value={item.videoUrl} onChange={(x) => update({ videoUrl: x })} placeholder="https://youtube.com/watch?v=..." />
             </Field>
+            <div className="grid gap-3 md:grid-cols-2">
+              <Field label="Orientation" hint="Portrait for phone-recorded clips (9:16).">
+                <Select
+                  value={item.orientation ?? "landscape"}
+                  onChange={(x) => update({ orientation: x as VideoReview["orientation"] })}
+                  options={[
+                    { value: "landscape", label: "Landscape (16:9)" },
+                    { value: "portrait", label: "Portrait (9:16)" },
+                  ]}
+                />
+              </Field>
+            </div>
             <Field label="Short caption (optional)"><TextArea value={item.quote ?? ""} onChange={(x) => update({ quote: x })} rows={2} /></Field>
           </div>
         </div>

@@ -18,14 +18,19 @@ function ytThumb(url: string): string | undefined {
   return yt ? `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg` : undefined;
 }
 
+function isPortrait(review: VideoReview): boolean {
+  return review.orientation === "portrait";
+}
+
 function ReviewCard({ review }: { review: VideoReview }) {
   const [playing, setPlaying] = useState(false);
   const embed = toEmbed(review.videoUrl);
   const poster = review.thumbnail || ytThumb(review.videoUrl);
+  const frame = isPortrait(review) ? "aspect-[9/16]" : "aspect-video";
 
   return (
     <figure className="overflow-hidden rounded-2xl border border-border bg-white">
-      <div className="relative aspect-video bg-ink">
+      <div className={`relative ${frame} bg-ink`}>
         {!playing ? (
           <button
             type="button"
@@ -36,13 +41,16 @@ function ReviewCard({ review }: { review: VideoReview }) {
             {poster ? (
               <img src={poster} alt={`${review.name} video testimonial`} loading="lazy" className="h-full w-full object-cover" />
             ) : (
-              <div className="h-full w-full bg-ink" />
+              <span className="absolute inset-0 bg-gradient-to-br from-ink via-ink to-teal/60" />
             )}
             <span className="absolute inset-0 bg-ink/35 transition-colors group-hover:bg-ink/20" />
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid h-16 w-16 place-items-center rounded-full bg-teal text-white shadow-lg transition-transform group-hover:scale-110">
                 <Play className="h-6 w-6 translate-x-[1px]" fill="currentColor" />
               </span>
+            </span>
+            <span className="absolute inset-x-0 bottom-0 p-4 text-left text-sm font-medium text-white/90">
+              Watch testimonial
             </span>
           </button>
         ) : embed.type === "iframe" ? (
@@ -54,7 +62,15 @@ function ReviewCard({ review }: { review: VideoReview }) {
             allowFullScreen
           />
         ) : (
-          <video src={embed.src} poster={poster} controls autoPlay className="absolute inset-0 h-full w-full object-cover" />
+          <video
+            src={embed.src}
+            poster={poster}
+            controls
+            autoPlay
+            playsInline
+            preload="none"
+            className="absolute inset-0 h-full w-full object-contain"
+          />
         )}
       </div>
       <figcaption className="p-6">
@@ -88,6 +104,10 @@ export function VideoReviews() {
   const reviews = useSiteContent<VideoReview[]>("videoReviews") ?? [];
   const valid = (reviews ?? []).filter((r) => r && r.videoUrl);
 
+  // Portrait clips are tall, so they read better four-up than three-up.
+  const allPortrait = valid.length > 0 && valid.every(isPortrait);
+  const cols = allPortrait && valid.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+
   return (
     <Section
       id="video-testimonials"
@@ -96,7 +116,7 @@ export function VideoReviews() {
       title="Hear it straight from our authors"
       intro="Real authors, real launches — recorded in their own words."
     >
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className={`grid gap-8 sm:grid-cols-2 ${cols}`}>
         {valid.length
           ? valid.map((r, i) => <ReviewCard key={`${r.name}-${i}`} review={r} />)
           : ["Author testimonial", "Author testimonial", "Author testimonial"].map((l, i) => (
